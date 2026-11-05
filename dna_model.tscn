@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d2jgo2nepxjoc" path="res://Player.gd" id="1_qan81"]
 [ext_resource type="Texture2D" uid="uid://b0igpkyd4l4hb" path="res://Material_baseColor.png" id="2_i33p7"]
+[ext_resource type="Script" uid="uid://cejrnp26cdplw" path="res://dna_material_0.gd" id="3_escld"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qan81"]
 
@@ -24,6 +25,8 @@ albedo_color = Color(0.0007756693, 0.001754678, 0.07852296, 1)
 material = SubResource("StandardMaterial3D_1ucnv")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qan81"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_escld"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_83mif"]
 
@@ -327,6 +330,44 @@ shadow_mesh = SubResource("ArrayMesh_7rvuh")
 albedo_texture = ExtResource("2_i33p7")
 texture_filter = 0
 
+[sub_resource type="Animation" id="Animation_escld"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 6.2831855)]
+}
+
+[sub_resource type="Animation" id="Animation_i33p7"]
+resource_name = "spin"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 6.2831855)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_escld"]
+_data = {
+&"RESET": SubResource("Animation_escld"),
+&"spin": SubResource("Animation_i33p7")
+}
+
 [node name="Node" type="Node" unique_id=210888356]
 
 [node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=771053351]
@@ -361,6 +402,13 @@ shape = SubResource("BoxShape3D_qan81")
 transform = Transform3D(16.2, 0, 0, 0, 16.2, 0, 0, 0, 16.2, 0, 8.608891, 0)
 
 [node name="Base" type="Node3D" parent="BioLab" unique_id=482517051]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="BioLab/Base" unique_id=1469422797]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BioLab/Base/StaticBody3D" unique_id=130242624]
+transform = Transform3D(2.2215881, 0, 0, 0, 2.0999997, 0, 0, 0, 1.76, 0, 0.86419755, 0)
+shape = SubResource("BoxShape3D_escld")
 
 [node name="Pillar" type="MeshInstance3D" parent="BioLab/Base" unique_id=1789399288]
 transform = Transform3D(0.135, 0, 0, 0, 1, 0, 0, 0, 0.135, -0.51060474, 0.34046662, 0.70442253)
@@ -408,6 +456,10 @@ transform = Transform3D(1, 0, 0, 0, -3.5762787e-07, -0.99999994, 0, 0.99999994, 
 transform = Transform3D(100, 0, 0, 0, -3.5762787e-05, 99.999985, 0, -99.99999, -3.5762783e-05, -5.722046e-06, 1899.9993, 3.2796722e-06)
 
 [node name="DNA_Material_0" type="MeshInstance3D" parent="BioLab/Sketchfab_model/e1e9ac42d9fe4b6faef2649e5f42c78b_fbx/RootNode/DNA" unique_id=471548119]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20064229, -6.9980406e-06, 20.272453)
+transform = Transform3D(1, -1.7484555e-07, 0, 1.7484555e-07, 1, 0, 0, 0, 1, -0.20064229, -6.9980406e-06, 20.272453)
 mesh = SubResource("ArrayMesh_rootu")
 surface_material_override/0 = SubResource("StandardMaterial3D_escld")
+script = ExtResource("3_escld")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="BioLab/Sketchfab_model/e1e9ac42d9fe4b6faef2649e5f42c78b_fbx/RootNode/DNA/DNA_Material_0" unique_id=288687955]
+libraries/ = SubResource("AnimationLibrary_escld")
