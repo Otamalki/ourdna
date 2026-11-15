@@ -23,6 +23,8 @@ settings/physics_interpolation/enable_warnings=false
 window/size/resizable=false
 window/size/extend_to_title=true
 window/size/sharp_corners=true
+window/size/window_width_override=1920
+window/size/window_height_override=1080
 
 [input]
 

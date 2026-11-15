@@ -2,8 +2,10 @@
 
 [ext_resource type="Script" uid="uid://d2jgo2nepxjoc" path="res://Scripts/Player.gd" id="1_rinhu"]
 [ext_resource type="Script" uid="uid://c0y1iwb0d70wx" path="res://Scripts/see_cast.gd" id="2_mx5vc"]
+[ext_resource type="Texture2D" uid="uid://4yy1lnn1uiyf" path="res://Textures/images.jpg" id="3_mx5vc"]
 [ext_resource type="Texture2D" uid="uid://b0igpkyd4l4hb" path="res://Textures/Material_baseColor.png" id="3_rinhu"]
 [ext_resource type="Script" uid="uid://cejrnp26cdplw" path="res://Scripts/dna_material_0.gd" id="4_0ekm8"]
+[ext_resource type="Script" uid="uid://cf02gt6jycxao" path="res://Scripts/Actables.gd" id="4_mmccs"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_qan81"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -15,9 +17,13 @@ sky_material = SubResource("ProceduralSkyMaterial_qan81")
 [sub_resource type="Environment" id="Environment_escld"]
 background_mode = 2
 sky = SubResource("Sky_i33p7")
-tonemap_mode = 2
+glow_enabled = true
+glow_bloom = 1.0
 
 [sub_resource type="SystemFont" id="SystemFont_rinhu"]
+font_names = PackedStringArray("arial")
+font_weight = 700
+keep_rounding_remainders = false
 
 [sub_resource type="Animation" id="Animation_5rc3y"]
 length = 0.001
@@ -36,6 +42,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_a0w2y"]
 resource_name = "show txt"
+length = 360.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -55,15 +62,17 @@ _data = {
 &"show txt": SubResource("Animation_a0w2y")
 }
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qan81"]
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_0ekm8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qan81"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1ucnv"]
-albedo_color = Color(0.0007756693, 0.001754678, 0.07852296, 1)
+albedo_texture = ExtResource("3_mx5vc")
+texture_filter = 1
+texture_repeat = false
 
 [sub_resource type="BoxMesh" id="BoxMesh_qan81"]
 material = SubResource("StandardMaterial3D_1ucnv")
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_qan81"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_escld"]
 
@@ -327,13 +336,7 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_yc8p0")
 
-[sub_resource type="GDScript" id="GDScript_mie77"]
-script/source = "extends StaticBody3D
-"
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_a0w2y"]
-
-[sub_resource type="SphereShape3D" id="SphereShape3D_mie77"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pyb25"]
 resource_name = "Material"
@@ -421,17 +424,17 @@ _data = {
 environment = SubResource("Environment_escld")
 
 [node name="Player" type="CharacterBody3D" parent="." unique_id=771053351]
-transform = Transform3D(37, 0, 0, 0, 37, 0, 0, 0, 37, -77, 36, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 7)
 script = ExtResource("1_rinhu")
 
 [node name="neck" type="Node3D" parent="Player" unique_id=1112626463]
 
 [node name="Camera3D" type="Camera3D" parent="Player/neck" unique_id=1940216159]
-transform = Transform3D(0.041666668, 0, 0, 0, 0.041666668, 0, 0, 0, 0.041666668, 0, 0.5, -0.5416667)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
 [node name="SeeCast" type="RayCast3D" parent="Player/neck/Camera3D" unique_id=704927785]
 unique_name_in_owner = true
-transform = Transform3D(-1.4642953, -4.1585936e-06, -1.3007712e-14, 0, -1.2038605e-06, 1.9707948, -2.2110245e-07, 27.54112, 8.614617e-08, -0.005683899, -0.029312134, -0.47704124)
+transform = Transform3D(-1, -1.509958e-07, -6.600236e-15, 0, -4.371139e-08, 1, -1.509958e-07, 1, 4.371139e-08, 0, 0, 0)
 script = ExtResource("2_mx5vc")
 
 [node name="txt" type="Label" parent="Player/neck/Camera3D/SeeCast" unique_id=1882407887]
@@ -440,13 +443,16 @@ anchors_preset = 14
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_top = 176.0
-offset_bottom = 210.0
+offset_top = 164.0
+offset_bottom = 217.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 6
+theme_override_constants/shadow_offset_y = 4
+theme_override_constants/outline_size = 6
 theme_override_fonts/font = SubResource("SystemFont_rinhu")
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 34
 text = "اضغط [E] للتفاعل"
 horizontal_alignment = 1
 clip_text = true
@@ -456,23 +462,21 @@ visible_characters_behavior = 4
 libraries/ = SubResource("AnimationLibrary_5rc3y")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=918744071]
-shape = SubResource("CapsuleShape3D_qan81")
+shape = SubResource("CylinderShape3D_0ekm8")
 
 [node name="PlayArea" type="Node3D" parent="." unique_id=1629709994]
 transform = Transform3D(1.0000001, -9.313226e-10, 0, 9.313226e-10, 1.0000001, -2.842171e-14, -2.220446e-16, 0, 1, 0, -1.9073486e-06, 2.7355895e-13)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="PlayArea" unique_id=2103125757]
-transform = Transform3D(239.01604, -8.881784e-15, 4.068858e-21, 1.563194e-13, 13.201996, 0, -3.3881318e-21, 2.4245923e-30, 287.907, 0, 0, 0)
-
-[node name="Floor" type="MeshInstance3D" parent="PlayArea/StaticBody3D" unique_id=1731802010]
-transform = Transform3D(0.99999964, 0, 0, 3.5527137e-15, 1.0000001, 0, 2.646978e-23, -4.2611465e-33, 0.9999999, 0, 0, 0)
-mesh = SubResource("BoxMesh_qan81")
+transform = Transform3D(220, -6.540122e-16, 2.9768197e-21, 1.4388268e-13, 1, -3.8567226e-29, -3.118573e-21, 1.8365347e-31, 210, 0, -0.5, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PlayArea/StaticBody3D" unique_id=417256266]
 shape = SubResource("BoxShape3D_qan81")
 
+[node name="Floor" type="MeshInstance3D" parent="PlayArea/StaticBody3D" unique_id=1731802010]
+mesh = SubResource("BoxMesh_qan81")
+
 [node name="BioLab" type="Node3D" parent="." unique_id=1686995354]
-transform = Transform3D(16.2, 0, 0, 0, 16.2, 0, 0, 0, 16.2, 0, 8.608891, 0)
 
 [node name="Base" type="Node3D" parent="BioLab" unique_id=482517051]
 transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
@@ -480,7 +484,7 @@ transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0,
 [node name="StaticBody3D" type="StaticBody3D" parent="BioLab/Base" unique_id=1469422797]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="BioLab/Base/StaticBody3D" unique_id=130242624]
-transform = Transform3D(2.2215881, 0, 0, 0, 2.0999997, 0, 0, 0, 1.76, 0, 0.86419755, 0)
+transform = Transform3D(2.2215881, 0, 0, 0, 2.0999997, 0, 0, 0, 1.7600001, 0, 0.09626438, 0)
 shape = SubResource("BoxShape3D_escld")
 
 [node name="Pillar" type="MeshInstance3D" parent="BioLab/Base" unique_id=1789399288]
@@ -515,31 +519,25 @@ transform = Transform3D(1, 0, 0, 0, 0.05, 0, 0, 0, 1, 0, 0.99999434, 0)
 mesh = SubResource("ArrayMesh_o6ujs")
 
 [node name="Top" type="MeshInstance3D" parent="BioLab/Base/DNAChamber" unique_id=2104160484]
-transform = Transform3D(1, 0, 0, 0, 0.05, 0, 0, 0, 1, 0, 3.8213408, 0)
+transform = Transform3D(1, 0, 0, 0, 0.05, 0, 0, 0, 1, 0, 2.8213408, 0)
 mesh = SubResource("ArrayMesh_txe7l")
 
 [node name="Sketchfab_model" type="Node3D" parent="BioLab" unique_id=1629460253]
 transform = Transform3D(0.0006172537, -1.8974004e-12, 6.109139e-06, -6.1091378e-06, -2.2075335e-10, 0.00061725377, 2.8744522e-13, -0.0006172839, -2.2076133e-10, 0, 0, 0)
 
 [node name="DNA" type="Node3D" parent="BioLab/Sketchfab_model" unique_id=678623818]
-transform = Transform3D(99.99999, 1.7763568e-14, -1.6653593e-14, 3.1974423e-14, 99.99998, -3.637979e-12, -1.192093e-07, 0, 99.99998, -6.67572e-06, -0.00068277237, 1899.999)
+transform = Transform3D(99.99999, -1.030287e-13, 4.1723249e-07, -1.4210855e-14, 99.99994, 0, -3.576279e-07, 0, 99.99997, -10.339136, -0.00037360407, 1044.6433)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="BioLab/Sketchfab_model/DNA" unique_id=1213495836]
 transform = Transform3D(0.99995095, -0.009896807, 4.3260315e-10, 0, -4.3711392e-08, -1, 0.0098968055, 0.9999511, -4.3709246e-08, 0.08520063, 9.906442e-06, -27.608479)
-script = SubResource("GDScript_mie77")
+script = ExtResource("4_mmccs")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="BioLab/Sketchfab_model/DNA/StaticBody3D" unique_id=224697068]
-transform = Transform3D(13.655, 2.5434437e-08, -4.197261e-08, -2.543445e-08, 13.655, -4.2864285e-06, 4.19726e-08, 4.2864285e-06, 13.655, -1.3600811e-08, 47.082123, -2.292124e-06)
+transform = Transform3D(13.655, 2.5434435e-08, -4.1972616e-08, -2.5434447e-08, 13.655003, -4.2864276e-06, 4.19726e-08, 4.286429e-06, 13.655004, -1.4901161e-08, 47.082127, -2.2921326e-06)
 shape = SubResource("BoxShape3D_a0w2y")
 
-[node name="Area3D" type="Area3D" parent="BioLab/Sketchfab_model/DNA/StaticBody3D" unique_id=603230145]
-transform = Transform3D(0.9999998, 9.431245e-16, -6.661338e-16, 1.8773374e-16, 1.4376907, 0, 2.220446e-16, 1.1368684e-13, 0.99999994, 1.3319422e-07, 47.67208, 1.4964699e-05)
-
-[node name="InteractionArea" type="CollisionShape3D" parent="BioLab/Sketchfab_model/DNA/StaticBody3D/Area3D" unique_id=1973177854]
-shape = SubResource("SphereShape3D_mie77")
-
 [node name="DNA_Material_0" type="MeshInstance3D" parent="BioLab/Sketchfab_model/DNA/StaticBody3D" unique_id=471548119]
-transform = Transform3D(0.705, 0, 0, 0, -3.081653e-08, -0.705, 0, 0.705, -3.081653e-08, 0.18803923, 47.881416, -2.1946943e-07)
+transform = Transform3D(0.6, 0, 0, 0, -2.6226836e-08, -0.6, 0, 0.6000001, -2.6226834e-08, 0.18803921, 47.881416, -2.1947153e-07)
 mesh = SubResource("ArrayMesh_rootu")
 surface_material_override/0 = SubResource("StandardMaterial3D_escld")
 script = ExtResource("4_0ekm8")

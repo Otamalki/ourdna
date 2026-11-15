@@ -1,8 +1,8 @@
 extends CharacterBody3D
 
 
-const SPEED = 30
-var SprintSpeed = 1
+const SPEED = 7
+var SprintSpeed = 3
 
 
 # Get the gravity from the project settings to be synced with RigidDynamicBody nodes.
@@ -34,13 +34,6 @@ func hide_current_prompt():
 
 func _unhandled_input(event: InputEvent) -> void:
 	
-	
-	
-	
-	
-	
-	
-	
 	if event is InputEventMouseButton:
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	elif event.is_action_pressed("ui_cancel"):
@@ -55,7 +48,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	if Input.is_action_just_pressed("msprint"):
 		SprintSpeed = 3
-# if "msprint" is pressed it multiplies 3 speed
+# if "msprint" is pressed it adds 3 speed
 	if Input.is_action_just_released("msprint"):
 		SprintSpeed = 1
 # if "msprint" is released it stops sprinting
@@ -72,7 +65,7 @@ func _physics_process(delta: float) -> void:
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var input_dir := Input.get_vector("LMove", "RMove", "FMove", "BMove")
 	var direction = (neck.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-	var ActualSpeed = SPEED * SprintSpeed
+	var ActualSpeed = SPEED + SprintSpeed
 	# "ActualSpeed" اسم على مسمى it adds the variable "SprintSpeed" to the "SPEEsD" when "MSprint" 
 	if direction:
 		velocity.x = direction.x * ActualSpeed
