@@ -1,68 +1,23 @@
 [gd_scene format=4 uid="uid://doxgdbcc67ubf"]
 
-[ext_resource type="Script" uid="uid://d2jgo2nepxjoc" path="res://Scripts/Player.gd" id="1_rinhu"]
-[ext_resource type="Script" uid="uid://c0y1iwb0d70wx" path="res://Scripts/see_cast.gd" id="2_mx5vc"]
+[ext_resource type="PackedScene" uid="uid://dwe57uegbismi" path="res://Scenes/PLAYER.tscn" id="1_mmccs"]
 [ext_resource type="Texture2D" uid="uid://4yy1lnn1uiyf" path="res://Textures/images.jpg" id="3_mx5vc"]
 [ext_resource type="Texture2D" uid="uid://b0igpkyd4l4hb" path="res://Textures/Material_baseColor.png" id="3_rinhu"]
 [ext_resource type="Script" uid="uid://cejrnp26cdplw" path="res://Scripts/dna_material_0.gd" id="4_0ekm8"]
 [ext_resource type="Script" uid="uid://cf02gt6jycxao" path="res://Scripts/Actables.gd" id="4_mmccs"]
+[ext_resource type="FontFile" uid="uid://dimk17csvfjm6" path="res://Handjet-Regular.ttf" id="7_0ekm8"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_qan81"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-
-[sub_resource type="Sky" id="Sky_i33p7"]
-sky_material = SubResource("ProceduralSkyMaterial_qan81")
-
-[sub_resource type="Environment" id="Environment_escld"]
-background_mode = 2
-sky = SubResource("Sky_i33p7")
+[sub_resource type="Environment" id="Environment_mmccs"]
+background_energy_multiplier = 2.0
+ssao_enabled = true
+ssao_intensity = 4.8
 glow_enabled = true
+glow_intensity = 0.55
 glow_bloom = 1.0
-
-[sub_resource type="SystemFont" id="SystemFont_rinhu"]
-font_names = PackedStringArray("arial")
-font_weight = 700
-keep_rounding_remainders = false
-
-[sub_resource type="Animation" id="Animation_5rc3y"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:visible_ratio")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [1.0]
-}
-
-[sub_resource type="Animation" id="Animation_a0w2y"]
-resource_name = "show txt"
-length = 360.0
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:visible_ratio")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.2),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [0.0, 1.0]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_5rc3y"]
-_data = {
-&"RESET": SubResource("Animation_5rc3y"),
-&"show txt": SubResource("Animation_a0w2y")
-}
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_0ekm8"]
+fog_enabled = true
+fog_mode = 1
+fog_sun_scatter = 0.41
+fog_density = 1.0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qan81"]
 
@@ -418,51 +373,22 @@ _data = {
 &"spin": SubResource("Animation_i33p7")
 }
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mmccs"]
+blend_mode = 1
+cull_mode = 2
+depth_draw_mode = 2
+albedo_color = Color(0, 0.36078432, 1, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_cdl0h"]
+material = SubResource("StandardMaterial3D_mmccs")
+
 [node name="Node" type="Node" unique_id=210888356]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=592192699]
-environment = SubResource("Environment_escld")
+environment = SubResource("Environment_mmccs")
 
-[node name="Player" type="CharacterBody3D" parent="." unique_id=771053351]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 7)
-script = ExtResource("1_rinhu")
-
-[node name="neck" type="Node3D" parent="Player" unique_id=1112626463]
-
-[node name="Camera3D" type="Camera3D" parent="Player/neck" unique_id=1940216159]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-
-[node name="SeeCast" type="RayCast3D" parent="Player/neck/Camera3D" unique_id=704927785]
-unique_name_in_owner = true
-transform = Transform3D(-1, -1.509958e-07, -6.600236e-15, 0, -4.371139e-08, 1, -1.509958e-07, 1, 4.371139e-08, 0, 0, 0)
-script = ExtResource("2_mx5vc")
-
-[node name="txt" type="Label" parent="Player/neck/Camera3D/SeeCast" unique_id=1882407887]
-unique_name_in_owner = true
-anchors_preset = 14
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_top = 164.0
-offset_bottom = 217.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_constants/shadow_offset_x = 6
-theme_override_constants/shadow_offset_y = 4
-theme_override_constants/outline_size = 6
-theme_override_fonts/font = SubResource("SystemFont_rinhu")
-theme_override_font_sizes/font_size = 34
-text = "اضغط [E] للتفاعل"
-horizontal_alignment = 1
-clip_text = true
-visible_characters_behavior = 4
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Player/neck/Camera3D/SeeCast/txt" unique_id=1894816387]
-libraries/ = SubResource("AnimationLibrary_5rc3y")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=918744071]
-shape = SubResource("CylinderShape3D_0ekm8")
+[node name="PLAYER" parent="." unique_id=998584942 instance=ExtResource("1_mmccs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
 
 [node name="PlayArea" type="Node3D" parent="." unique_id=1629709994]
 transform = Transform3D(1.0000001, -9.313226e-10, 0, 9.313226e-10, 1.0000001, -2.842171e-14, -2.220446e-16, 0, 1, 0, -1.9073486e-06, 2.7355895e-13)
@@ -508,18 +434,18 @@ transform = Transform3D(0.135, 0, 0, 0, 1, 0, 0, 0, 0.135, -0.51060474, 0.340466
 mesh = SubResource("ArrayMesh_7dpfj")
 
 [node name="Table" type="MeshInstance3D" parent="BioLab/Base" unique_id=1507767566]
-transform = Transform3D(2.079, 0, 0, 0, 0.14999999, 0, 0, 0, 1.54, 0, 0.9, 0)
+transform = Transform3D(2.079, 0, 0, 0, 0.14999999, 0, 0, 0, 1.5400003, 0, 0.90000015, 0)
 mesh = SubResource("ArrayMesh_a382c")
 
 [node name="DNAChamber" type="Node3D" parent="BioLab/Base" unique_id=1487006580]
 transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0)
 
 [node name="Bottom" type="MeshInstance3D" parent="BioLab/Base/DNAChamber" unique_id=290209977]
-transform = Transform3D(1, 0, 0, 0, 0.05, 0, 0, 0, 1, 0, 0.99999434, 0)
+transform = Transform3D(1, 0, 0, 0, 0.05, 0, 0, 0, 1, 0, 1, 0)
 mesh = SubResource("ArrayMesh_o6ujs")
 
 [node name="Top" type="MeshInstance3D" parent="BioLab/Base/DNAChamber" unique_id=2104160484]
-transform = Transform3D(1, 0, 0, 0, 0.05, 0, 0, 0, 1, 0, 2.8213408, 0)
+transform = Transform3D(1, 0, 0, 0, 0.05, 0, 0, 0, 1, 0, 3, 0)
 mesh = SubResource("ArrayMesh_txe7l")
 
 [node name="Sketchfab_model" type="Node3D" parent="BioLab" unique_id=1629460253]
@@ -533,14 +459,36 @@ transform = Transform3D(0.99995095, -0.009896807, 4.3260315e-10, 0, -4.3711392e-
 script = ExtResource("4_mmccs")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="BioLab/Sketchfab_model/DNA/StaticBody3D" unique_id=224697068]
-transform = Transform3D(13.655, 2.5434435e-08, -4.1972616e-08, -2.5434447e-08, 13.655003, -4.2864276e-06, 4.19726e-08, 4.286429e-06, 13.655004, -1.4901161e-08, 47.082127, -2.2921326e-06)
+transform = Transform3D(13.655, 2.5434435e-08, -4.1972616e-08, -2.5434447e-08, 13.655004, -4.2864276e-06, 4.19726e-08, 4.286429e-06, 13.6550045, -1.4901161e-08, 47.08213, -2.2921354e-06)
 shape = SubResource("BoxShape3D_a0w2y")
+debug_color = Color(0, 11.708403, 13.469126, 0.41960785)
 
 [node name="DNA_Material_0" type="MeshInstance3D" parent="BioLab/Sketchfab_model/DNA/StaticBody3D" unique_id=471548119]
-transform = Transform3D(0.6, 0, 0, 0, -2.6226836e-08, -0.6, 0, 0.6000001, -2.6226834e-08, 0.18803921, 47.881416, -2.1947153e-07)
+transform = Transform3D(0.6, 0, 0, 0, -2.622684e-08, -0.6, 0, 0.60000014, -2.6226834e-08, -4.4703484e-08, 48.600006, 1.525599e-05)
 mesh = SubResource("ArrayMesh_rootu")
 surface_material_override/0 = SubResource("StandardMaterial3D_escld")
 script = ExtResource("4_0ekm8")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="BioLab/Sketchfab_model/DNA/StaticBody3D/DNA_Material_0" unique_id=288687955]
 libraries/ = SubResource("AnimationLibrary_escld")
+
+[node name="RMonitor" type="Node3D" parent="." unique_id=1064873715]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RMonitor" unique_id=1989836773]
+transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, 1, 2, 0.5)
+mesh = SubResource("QuadMesh_cdl0h")
+
+[node name="Label3D" type="Label3D" parent="RMonitor" unique_id=509553272]
+transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, 1, 2, 0.5)
+texture_filter = 0
+text = "(مؤقته)"
+font = ExtResource("7_0ekm8")
+outline_size = 5
+text_direction = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="RMonitor/Label3D" unique_id=798824568]
+root_node = NodePath("../../..")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=1849625752]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D" unique_id=1737215654]

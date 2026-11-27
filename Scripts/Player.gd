@@ -42,7 +42,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event is InputEventMouseMotion:
 			neck.rotate_y(-event.relative.x * 0.01)
 			cam.rotate_x(-event.relative.y * 0.01)
-			cam.rotation.x = clamp(cam.rotation.x, deg_to_rad(-30), deg_to_rad(40))
+			cam.rotation.x = clamp(cam.rotation.x, deg_to_rad(-20), deg_to_rad(40))
 # cam, if "ui_cancel" (esc) is pressed it cancels cam controls
 # overall idk how most of them work i ripped em off from Bramwell from yt
 

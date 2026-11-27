@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://dwe57uegbismi"]
+
+[ext_resource type="Script" uid="uid://d2jgo2nepxjoc" path="res://Scripts/Player.gd" id="1_2vneg"]
+[ext_resource type="Script" uid="uid://d1lkp7h0gvged" path="res://Scripts/center_container.gd" id="2_2vneg"]
+[ext_resource type="Script" uid="uid://c0y1iwb0d70wx" path="res://Scripts/see_cast.gd" id="3_hifu5"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_6yb2h"]
+
+[node name="PLAYER" type="Node3D" unique_id=998584942]
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=104053943]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("1_2vneg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=2000063129]
+shape = SubResource("CylinderShape3D_6yb2h")
+
+[node name="neck" type="Node3D" parent="Player" unique_id=1946583161]
+
+[node name="Camera3D" type="Camera3D" parent="Player/neck" unique_id=1195520743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="SeeCast" type="RayCast3D" parent="Player/neck/Camera3D" unique_id=409212257]
+unique_name_in_owner = true
+transform = Transform3D(-2, -3.019916e-07, -1.3200472e-14, 0, -8.742278e-08, 2, -3.019916e-07, 2, 8.742278e-08, 0, 0, 0)
+script = ExtResource("3_hifu5")
+
+[node name="crosshair" type="Control" parent="." unique_id=561546822]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="crosshair" unique_id=1177840792]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_2vneg")
+
+[node name="TopR" type="Line2D" parent="crosshair/CenterContainer" unique_id=337941391]
+points = PackedVector2Array(10, -5, 10, -9, 5, -9)
+width = 2.0
+
+[node name="BottomR" type="Line2D" parent="crosshair/CenterContainer" unique_id=1370221531]
+points = PackedVector2Array(5, 9, 10, 9, 10, 5)
+width = 2.0
+
+[node name="TopL" type="Line2D" parent="crosshair/CenterContainer" unique_id=1812689592]
+points = PackedVector2Array(-5, -9, -10, -9, -10, -5)
+width = 2.0
+
+[node name="BottomL" type="Line2D" parent="crosshair/CenterContainer" unique_id=1911321259]
+points = PackedVector2Array(-5, 9, -10, 9, -10, 5)
+width = 2.0
+
+[node name="CenterContainer2" type="CenterContainer" parent="crosshair" unique_id=916159932]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_2vneg")
+
+[node name="TopR" type="Line2D" parent="crosshair/CenterContainer2" unique_id=143527497]
+points = PackedVector2Array(10, -5, 10, -9, 5, -9)
+width = 2.0
+
+[node name="BottomR" type="Line2D" parent="crosshair/CenterContainer2" unique_id=176799242]
+points = PackedVector2Array(5, 9, 10, 9, 10, 5)
+width = 2.0
+
+[node name="TopL" type="Line2D" parent="crosshair/CenterContainer2" unique_id=1467796681]
+points = PackedVector2Array(-5, -9, -10, -9, -10, -5)
+width = 2.0
+
+[node name="BottomL" type="Line2D" parent="crosshair/CenterContainer2" unique_id=162639463]
+points = PackedVector2Array(-5, 9, -10, 9, -10, 5)
+width = 2.0
