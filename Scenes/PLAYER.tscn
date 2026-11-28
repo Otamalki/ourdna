@@ -3,8 +3,70 @@
 [ext_resource type="Script" uid="uid://d2jgo2nepxjoc" path="res://Scripts/Player.gd" id="1_2vneg"]
 [ext_resource type="Script" uid="uid://d1lkp7h0gvged" path="res://Scripts/center_container.gd" id="2_2vneg"]
 [ext_resource type="Script" uid="uid://c0y1iwb0d70wx" path="res://Scripts/see_cast.gd" id="3_hifu5"]
+[ext_resource type="Script" uid="uid://buofbamb2iyos" path="res://Scripts/center_container_a.gd" id="4_lvlad"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_6yb2h"]
+
+[sub_resource type="Animation" id="Animation_2vneg"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("crosshair/CenterA:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.5, 1.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("crosshair/CenterA:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_lvlad"]
+resource_name = "Select"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("crosshair/CenterA:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1.5, 1.5), Vector2(2.5, 2.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("crosshair/CenterA:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hifu5"]
+_data = {
+&"RESET": SubResource("Animation_2vneg"),
+&"Select": SubResource("Animation_lvlad")
+}
 
 [node name="PLAYER" type="Node3D" unique_id=998584942]
 
@@ -34,7 +96,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
 
-[node name="CenterContainer" type="CenterContainer" parent="crosshair" unique_id=1177840792]
+[node name="Center" type="CenterContainer" parent="crosshair" unique_id=1177840792]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -43,25 +105,26 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(1.5, 1.5)
 script = ExtResource("2_2vneg")
 
-[node name="TopR" type="Line2D" parent="crosshair/CenterContainer" unique_id=337941391]
+[node name="TopR" type="Line2D" parent="crosshair/Center" unique_id=337941391]
 points = PackedVector2Array(10, -5, 10, -9, 5, -9)
 width = 2.0
 
-[node name="BottomR" type="Line2D" parent="crosshair/CenterContainer" unique_id=1370221531]
+[node name="BottomR" type="Line2D" parent="crosshair/Center" unique_id=1370221531]
 points = PackedVector2Array(5, 9, 10, 9, 10, 5)
 width = 2.0
 
-[node name="TopL" type="Line2D" parent="crosshair/CenterContainer" unique_id=1812689592]
+[node name="TopL" type="Line2D" parent="crosshair/Center" unique_id=1812689592]
 points = PackedVector2Array(-5, -9, -10, -9, -10, -5)
 width = 2.0
 
-[node name="BottomL" type="Line2D" parent="crosshair/CenterContainer" unique_id=1911321259]
+[node name="BottomL" type="Line2D" parent="crosshair/Center" unique_id=1911321259]
 points = PackedVector2Array(-5, 9, -10, 9, -10, 5)
 width = 2.0
 
-[node name="CenterContainer2" type="CenterContainer" parent="crosshair" unique_id=916159932]
+[node name="CenterA" type="CenterContainer" parent="crosshair" unique_id=1010218070]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -70,20 +133,25 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("2_2vneg")
+scale = Vector2(1.5, 1.5)
+script = ExtResource("4_lvlad")
 
-[node name="TopR" type="Line2D" parent="crosshair/CenterContainer2" unique_id=143527497]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="crosshair/CenterA" unique_id=1318920219]
+root_node = NodePath("../../..")
+libraries/ = SubResource("AnimationLibrary_hifu5")
+
+[node name="TopR" type="Line2D" parent="crosshair/CenterA" unique_id=175602494]
 points = PackedVector2Array(10, -5, 10, -9, 5, -9)
 width = 2.0
 
-[node name="BottomR" type="Line2D" parent="crosshair/CenterContainer2" unique_id=176799242]
+[node name="BottomR" type="Line2D" parent="crosshair/CenterA" unique_id=1592610596]
 points = PackedVector2Array(5, 9, 10, 9, 10, 5)
 width = 2.0
 
-[node name="TopL" type="Line2D" parent="crosshair/CenterContainer2" unique_id=1467796681]
+[node name="TopL" type="Line2D" parent="crosshair/CenterA" unique_id=1629612618]
 points = PackedVector2Array(-5, -9, -10, -9, -10, -5)
 width = 2.0
 
-[node name="BottomL" type="Line2D" parent="crosshair/CenterContainer2" unique_id=162639463]
+[node name="BottomL" type="Line2D" parent="crosshair/CenterA" unique_id=582520751]
 points = PackedVector2Array(-5, 9, -10, 9, -10, 5)
 width = 2.0
