@@ -5,10 +5,13 @@
 [ext_resource type="Texture2D" uid="uid://b0igpkyd4l4hb" path="res://Textures/Material_baseColor.png" id="3_rinhu"]
 [ext_resource type="Script" uid="uid://cejrnp26cdplw" path="res://Scripts/dna_material_0.gd" id="4_0ekm8"]
 [ext_resource type="PackedScene" uid="uid://bqcf4jou1u34q" path="res://Models/Glados_Entrance_Light.glb" id="6_mmccs"]
-[ext_resource type="FontFile" uid="uid://dimk17csvfjm6" path="res://Handjet-Regular.ttf" id="7_0ekm8"]
 [ext_resource type="Texture2D" uid="uid://bvickpjk6ma7y" path="res://Textures/478858.png" id="7_byqky"]
 [ext_resource type="PackedScene" uid="uid://dihqs102lk2xx" path="res://Models/(NOT)Table.glb" id="9_l820t"]
+[ext_resource type="PackedScene" uid="uid://hew67otwbj5a" path="res://Scenes/buttonA.tscn" id="9_su8ds"]
 [ext_resource type="PackedScene" uid="uid://dtjyvbv267i6m" path="res://Models/Monitor.glb" id="9_y488x"]
+[ext_resource type="PackedScene" uid="uid://cc6f1ru77bhlv" path="res://Scenes/ButtonC.tscn" id="10_qim68"]
+[ext_resource type="PackedScene" uid="uid://d1yn2rgepcph" path="res://Scenes/ButtonG.tscn" id="11_cdl0h"]
+[ext_resource type="PackedScene" uid="uid://dp244dt7bcphx" path="res://Scenes/ButtonT.tscn" id="12_uwit6"]
 
 [sub_resource type="Environment" id="Environment_mmccs"]
 background_energy_multiplier = 2.0
@@ -116,14 +119,12 @@ _data = {
 &"spin": SubResource("Animation_i33p7")
 }
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mmccs"]
-blend_mode = 1
-cull_mode = 2
-depth_draw_mode = 2
-albedo_color = Color(0, 0.36078432, 1, 1)
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_byqky"]
 
-[sub_resource type="QuadMesh" id="QuadMesh_cdl0h"]
-material = SubResource("StandardMaterial3D_mmccs")
+[sub_resource type="BoxShape3D" id="BoxShape3D_byqky"]
+size = Vector3(1.7, 1, 0.001)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_bn1mr"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y488x"]
 albedo_texture = ExtResource("7_byqky")
@@ -135,10 +136,20 @@ material = SubResource("StandardMaterial3D_y488x")
 size = Vector2(21, 11.5)
 orientation = 2
 
+[sub_resource type="PlaneMesh" id="PlaneMesh_l820t"]
+material = SubResource("StandardMaterial3D_y488x")
+size = Vector2(21, 11.5)
+orientation = 2
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0ekm8"]
 albedo_texture = ExtResource("2_mmccs")
 uv1_scale = Vector3(0.175, 0.175, 0.175)
 uv1_triplanar = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_y488x"]
+material = SubResource("StandardMaterial3D_0ekm8")
+flip_faces = true
+size = Vector2(20, 21)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_byqky"]
 material = SubResource("StandardMaterial3D_0ekm8")
@@ -154,18 +165,19 @@ environment = SubResource("Environment_mmccs")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2013838476]
 transform = Transform3D(-0.8660254, 8.065489e-10, -0.50000006, 9.3132246e-10, 1, 4.223366e-33, 0.50000006, -4.656613e-10, -0.8660254, 0, 40, 0)
 shadow_enabled = true
+shadow_blur = 0.0
 
 [node name="PLAYER" parent="." unique_id=998584942 instance=ExtResource("1_mmccs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 5)
 
 [node name="PlayArea" type="Node3D" parent="." unique_id=1629709994]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="PlayArea" unique_id=1748746548]
-transform = Transform3D(0.9, 0, 0, 0, 1.26, 0, 0, 0, 0.9, 0, 1.3, -5.1)
-mesh = SubResource("CylinderMesh_arjtg")
-
 [node name="DNAmodel" type="Node3D" parent="PlayArea" unique_id=1629460253]
 transform = Transform3D(0.00061728386, 0, 0, 0, 0.0006172839, 0, 0, 0, 0.0006172839, 0, 0, -5.1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PlayArea/DNAmodel" unique_id=1748746548]
+transform = Transform3D(1458.0001, 0, 0, 0, 2041.2002, 0, 0, 0, 1458.0001, 0, 2106, 0)
+mesh = SubResource("CylinderMesh_arjtg")
 
 [node name="Glados_Entrance_Light" parent="PlayArea/DNAmodel" unique_id=1243418491 instance=ExtResource("6_mmccs")]
 transform = Transform3D(-972.0002, -0.00012842193, -2.1582737e-13, 0.00014676795, -850.5, 2.0101201e-22, -2.1582738e-13, -2.8339508e-20, 972.0001, -4.826366e-07, -518.2272, -5.9509405e-36)
@@ -174,7 +186,7 @@ transform = Transform3D(-972.0002, -0.00012842193, -2.1582737e-13, 0.00014676795
 transform = Transform3D(972.0002, 0, 0, 0, 850.5, 0, 0, 0, 972.0001, 0, 4860.0005, 0)
 
 [node name="DNA_Material_0" type="MeshInstance3D" parent="PlayArea/DNAmodel" unique_id=471548119]
-transform = Transform3D(60.250004, -1.0534445e-05, 4.6047525e-13, 0, -2.6336113e-06, -60.250004, 1.0534445e-05, 60.250004, -2.6336113e-06, 0, 2427.897, 0)
+transform = Transform3D(70, -1.2239188e-05, 5.349919e-13, 0, -3.059797e-06, -70, 1.2239188e-05, 70, -3.059797e-06, 0, 2427.897, 0)
 mesh = SubResource("ArrayMesh_rootu")
 surface_material_override/0 = SubResource("StandardMaterial3D_escld")
 script = ExtResource("4_0ekm8")
@@ -182,42 +194,98 @@ script = ExtResource("4_0ekm8")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="PlayArea/DNAmodel/DNA_Material_0" unique_id=288687955]
 libraries/ = SubResource("AnimationLibrary_escld")
 
-[node name="RMonitor(placeholder)" type="Node3D" parent="PlayArea" unique_id=1064873715]
-transform = Transform3D(0.9999999, 9.3132235e-10, -2.2204454e-16, -9.3132246e-10, 0.9999999, 2.0679507e-25, 2.2204458e-16, 3.5264836e-38, 1, -4.6566118e-10, -0.49999994, -5.1)
-visible = false
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="PlayArea/RMonitor(placeholder)" unique_id=1989836773]
-transform = Transform3D(1.0910254, -2.220446e-16, -0.425, -1.110223e-16, 1.3, 2.7755576e-17, 0.6299038, 4.93039e-32, 0.7361216, 1, 1.9999999, 0.5)
-mesh = SubResource("QuadMesh_cdl0h")
-
-[node name="Label3D" type="Label3D" parent="PlayArea/RMonitor(placeholder)" unique_id=509553272]
-transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, 1, 2.40322, 0.5)
-texture_filter = 0
-text = "(مؤقته)"
-font = ExtResource("7_0ekm8")
-outline_size = 5
-text_direction = 2
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="PlayArea/RMonitor(placeholder)/Label3D" unique_id=798824568]
-root_node = NodePath("../../../..")
-
-[node name="Things" type="StaticBody3D" parent="PlayArea" unique_id=2103125757]
+[node name="Room" type="StaticBody3D" parent="PlayArea" unique_id=2103125757]
 transform = Transform3D(1, -6.661338e-16, 1.323489e-23, 6.661338e-16, 1, -1.8488927e-31, -2.646978e-23, 1.7256332e-31, 1, 0, -0.5, 0)
+physics_material_override = SubResource("PhysicsMaterial_byqky")
 
-[node name="wall" type="MeshInstance3D" parent="PlayArea/Things" unique_id=518679179]
-transform = Transform3D(1, 6.661338e-16, -1.323489e-23, -6.661338e-16, 1, 1.8488929e-31, 2.646978e-23, -1.725633e-31, 1, 3.8302694e-15, 5.75, -5.9)
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="PlayArea/Room" unique_id=262470227]
+transform = Transform3D(6.045, 4.026779e-15, -1.6000982e-22, -4.026779e-15, 6.045, 1.0431565e-30, 1.6000982e-22, -1.043134e-30, 6.045, -3.1807882e-16, 3.0225, -3.7894776)
+shape = SubResource("BoxShape3D_byqky")
+debug_color = Color(1, 1, 0, 1)
+
+[node name="walls" type="StaticBody3D" parent="PlayArea/Room" unique_id=672568683]
+physics_material_override = SubResource("PhysicsMaterial_bn1mr")
+
+[node name="wall" type="MeshInstance3D" parent="PlayArea/Room/walls" unique_id=518679179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.940934e-23, 3.5, -5.6)
 mesh = SubResource("PlaneMesh_y5ya8")
 
-[node name="Floor" type="MeshInstance3D" parent="PlayArea/Things" unique_id=1731802010]
-transform = Transform3D(1, -3.385471e-16, 0, 3.385471e-16, 1, 2.4651903e-32, 0, -2.465188e-32, 1, -5.293956e-23, 0, 4)
+[node name="wall6" type="MeshInstance3D" parent="PlayArea/Room/walls" unique_id=1799974997]
+transform = Transform3D(-1, 1.3322676e-15, -8.742278e-08, 1.3322676e-15, 1, 5.8235265e-23, 8.742278e-08, -5.8235265e-23, -1, 1, 3.5, 9.8)
+mesh = SubResource("PlaneMesh_y5ya8")
+
+[node name="wall7" type="MeshInstance3D" parent="PlayArea/Room/walls" unique_id=453026743]
+transform = Transform3D(-2.1855695e-07, 6.661339e-16, 1, 6.661339e-16, 1, -6.661338e-16, -1, 6.661338e-16, -2.1855695e-07, -4.9, 3.5, 0)
+mesh = SubResource("PlaneMesh_y5ya8")
+
+[node name="wall4" type="MeshInstance3D" parent="PlayArea/Room/walls" unique_id=1275734789]
+transform = Transform3D(1, 1.3322676e-15, -2.646978e-23, -1.3322676e-15, 1, 3.697786e-31, 5.293956e-23, -3.4512655e-31, 1, 11.8, 3.5, 1.5)
+mesh = SubResource("PlaneMesh_y5ya8")
+
+[node name="wallcol4" type="CollisionShape3D" parent="PlayArea/Room/walls" unique_id=1584124832]
+transform = Transform3D(-6.045, 4.026779e-15, 5.284707e-07, 4.0267785e-15, 6.045, 4.0267785e-15, -5.284707e-07, 4.026779e-15, -6.045, 6.5000005, 3.0225, 1.5105226)
+shape = SubResource("BoxShape3D_byqky")
+debug_color = Color(1, 1, 0, 1)
+
+[node name="wall2" type="MeshInstance3D" parent="PlayArea/Room/walls" unique_id=1185544463]
+transform = Transform3D(2.9802322e-08, 6.661338e-16, -1, -6.6613387e-16, 1, 6.661338e-16, 1, 6.6613387e-16, 2.9802322e-08, 1.3000004, 3.5, -9)
+mesh = SubResource("PlaneMesh_y5ya8")
+
+[node name="wallcol" type="CollisionShape3D" parent="PlayArea/Room/walls" unique_id=1218716642]
+transform = Transform3D(-2.642354e-07, 4.026779e-15, -6.045, -2.4750033e-22, 6.045, 4.026779e-15, 6.045, -1.043145e-30, -2.642354e-07, 1.3000004, 3.0225, -3.6894772)
+shape = SubResource("BoxShape3D_byqky")
+debug_color = Color(1, 1, 0, 1)
+
+[node name="wall5" type="MeshInstance3D" parent="PlayArea/Room/walls" unique_id=634074316]
+transform = Transform3D(1, 2.6645353e-15, -5.293956e-23, -2.6645353e-15, 1, 7.3955724e-31, 1.0587912e-22, -6.90253e-31, 1, -11.799999, 3.5, 1.5)
+mesh = SubResource("PlaneMesh_y5ya8")
+
+[node name="wallcol3" type="CollisionShape3D" parent="PlayArea/Room/walls" unique_id=154484545]
+transform = Transform3D(-6.045, 4.026779e-15, 5.284707e-07, 4.0267785e-15, 6.045, 4.0267785e-15, -5.284707e-07, 4.026779e-15, -6.045, -6.5, 3.0225, 1.5105226)
+shape = SubResource("BoxShape3D_byqky")
+debug_color = Color(1, 1, 0, 1)
+
+[node name="wall3" type="MeshInstance3D" parent="PlayArea/Room/walls" unique_id=2137323888]
+transform = Transform3D(-4.371139e-08, 6.6613376e-16, 1, -6.6613376e-16, 1, -6.661338e-16, -1, -6.661338e-16, -4.371139e-08, -1.3, 3.5, -9)
+mesh = SubResource("PlaneMesh_l820t")
+
+[node name="wallcol2" type="CollisionShape3D" parent="PlayArea/Room/walls" unique_id=343228060]
+transform = Transform3D(-2.6423535e-07, 4.026779e-15, -6.045, -2.4750038e-22, 6.045, 4.026779e-15, 6.045, -4.619643e-30, -2.6423535e-07, -1.3, 3.0225, -3.6894774)
+shape = SubResource("BoxShape3D_byqky")
+debug_color = Color(1, 1, 0, 1)
+
+[node name="wall8" type="MeshInstance3D" parent="PlayArea/Room/walls" unique_id=192461492]
+transform = Transform3D(1.3113417e-07, 6.6613376e-16, -1, 6.6613366e-16, 1, 6.661338e-16, 1, -6.661338e-16, 1.3113417e-07, 4.1, 3.5, 0)
+mesh = SubResource("PlaneMesh_y5ya8")
+
+[node name="Ceiling" type="MeshInstance3D" parent="PlayArea/Room" unique_id=1244306942]
+transform = Transform3D(1, -6.770942e-16, 0, 6.770942e-16, 1, 4.9303807e-32, 0, -4.9303654e-32, 1, 4.6629367e-15, 7, 4)
+mesh = SubResource("PlaneMesh_y488x")
+
+[node name="Floor" type="MeshInstance3D" parent="PlayArea/Room" unique_id=1731802010]
+transform = Transform3D(1, -3.385471e-16, 0, 3.385471e-16, 1, 2.4651903e-32, 0, -2.4651856e-32, 1, -5.293956e-23, 0, 4)
 mesh = SubResource("PlaneMesh_byqky")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayArea/Things" unique_id=417256266]
+[node name="worldbound" type="CollisionShape3D" parent="PlayArea/Room" unique_id=417256266]
 transform = Transform3D(1, 0, 2.646978e-23, 0, 1, 1.1754944e-38, 0, 0, 1, 0, 0, 0)
 shape = SubResource("WorldBoundaryShape3D_mx5vc")
 
-[node name="(NOT)Table" parent="." unique_id=372004298 instance=ExtResource("9_l820t")]
-transform = Transform3D(0.23062871, -0.5000225, 2.925982e-08, 0, -2.2627695e-08, -0.693, 0.860718, 0.13398063, -7.840146e-09, -1.2496233, 1, -4.741987)
+[node name="Things" type="Node3D" parent="." unique_id=143875756]
 
-[node name="Monitor" parent="." unique_id=721423232 instance=ExtResource("9_y488x")]
-transform = Transform3D(0.5, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, 0.5, 1.14, 1.34, -4.95)
+[node name="(NOT)Table" parent="Things" unique_id=372004298 instance=ExtResource("9_l820t")]
+transform = Transform3D(0.08579999, -0.20299318, 1.53692e-08, 1.4721814e-16, -1.0245789e-08, -0.40599996, 0.14860998, 0.11719815, -8.873409e-09, -0.4079048, 1.115, -4.0320387)
+
+[node name="Monitor" parent="Things" unique_id=721423232 instance=ExtResource("9_y488x")]
+transform = Transform3D(0.35249627, -5.293956e-23, 0.53248596, 1.3071638e-31, 0.33600003, -5.293956e-23, -0.70699817, 1.7632415e-38, 0.2654877, 0.7, 1.5, -4.35)
+
+[node name="ButtonA" parent="Things" unique_id=1278810953 instance=ExtResource("9_su8ds")]
+transform = Transform3D(-0.034641013, 0.019871436, -0.0022640692, 3.7252903e-09, 0.0045281444, 0.039742872, 0.020000003, 0.034418337, -0.0039214897, -0.30073592, 1.2142571, -4.1140785)
+
+[node name="ButtonC" parent="Things" unique_id=1538099004 instance=ExtResource("10_qim68")]
+transform = Transform3D(-0.034641016, 0.01987144, -0.0022640652, 0, 0.0045281295, 0.039742876, 0.020000001, 0.03441834, -0.0039214753, -0.545, 1.214, -3.977)
+
+[node name="ButtonG" parent="Things" unique_id=1116410604 instance=ExtResource("11_cdl0h")]
+transform = Transform3D(-0.034641016, 0.01987144, -0.0022640652, 0, 0.0045281295, 0.039742876, 0.020000001, 0.03441834, -0.0039214753, -0.531894, 0.992, -3.954037)
+
+[node name="ButtonT" parent="Things" unique_id=723058888 instance=ExtResource("12_uwit6")]
+transform = Transform3D(-0.034641016, 0.01987144, -0.0022640652, 0, 0.0045281295, 0.039742876, 0.020000001, 0.03441834, -0.0039214753, -0.2859428, 0.992, -4.096037)

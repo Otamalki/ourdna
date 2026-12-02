@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dp244dt7bcphx"]
+
+[ext_resource type="PackedScene" uid="uid://0an0jystfc6k" path="res://Models/button.glb" id="1_cpboq"]
+[ext_resource type="Texture2D" uid="uid://bypejowwyjqra" path="res://Textures/buttonT.png" id="2_nqbtg"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kouu6"]
+albedo_texture = ExtResource("2_nqbtg")
+
+[node name="button2" unique_id=1278810953 instance=ExtResource("1_cpboq")]
+
+[node name="button" parent="." index="0" unique_id=918660712]
+material_override = SubResource("StandardMaterial3D_kouu6")
