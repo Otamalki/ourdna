@@ -2,17 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://4yy1lnn1uiyf"
-path.s3tc="res://.godot/imported/images.jpg-a38e4b4d2c4a5e35dc5dfe80e09e5b7b.s3tc.ctex"
+uid="uid://b6m3lbslul3dm"
+path.s3tc="res://.godot/imported/(NOT)Table_lab_monitor.png-0b6f10a7800b02f4c76141a69f9ef6a4.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
+generator_parameters={
+"md5": "4d804434a5ca5f5063d2401deb121b24"
+}
 
 [deps]
 
-source_file="res://Textures/images.jpg"
-dest_files=["res://.godot/imported/images.jpg-a38e4b4d2c4a5e35dc5dfe80e09e5b7b.s3tc.ctex"]
+source_file="res://Textures/(NOT)Table_lab_monitor.png"
+dest_files=["res://.godot/imported/(NOT)Table_lab_monitor.png-0b6f10a7800b02f4c76141a69f9ef6a4.s3tc.ctex"]
 
 [params]
 

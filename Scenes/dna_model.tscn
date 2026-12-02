@@ -6,6 +6,9 @@
 [ext_resource type="Script" uid="uid://cejrnp26cdplw" path="res://Scripts/dna_material_0.gd" id="4_0ekm8"]
 [ext_resource type="PackedScene" uid="uid://bqcf4jou1u34q" path="res://Models/Glados_Entrance_Light.glb" id="6_mmccs"]
 [ext_resource type="FontFile" uid="uid://dimk17csvfjm6" path="res://Handjet-Regular.ttf" id="7_0ekm8"]
+[ext_resource type="Texture2D" uid="uid://bvickpjk6ma7y" path="res://Textures/478858.png" id="7_byqky"]
+[ext_resource type="PackedScene" uid="uid://dihqs102lk2xx" path="res://Models/(NOT)Table.glb" id="9_l820t"]
+[ext_resource type="PackedScene" uid="uid://dtjyvbv267i6m" path="res://Models/Monitor.glb" id="9_y488x"]
 
 [sub_resource type="Environment" id="Environment_mmccs"]
 background_energy_multiplier = 2.0
@@ -21,12 +24,17 @@ fog_sun_scatter = 0.26
 fog_density = 1.0
 fog_depth_curve = 0.43527535
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mx5vc"]
-albedo_texture = ExtResource("2_mmccs")
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nbej8"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shadow_to_opacity = true
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_byqky"]
-
-[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_mx5vc"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_arjtg"]
+material = SubResource("StandardMaterial3D_nbej8")
+height = 3.0
+cap_top = false
+cap_bottom = false
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pyb25"]
 resource_name = "Material"
@@ -117,43 +125,56 @@ albedo_color = Color(0, 0.36078432, 1, 1)
 [sub_resource type="QuadMesh" id="QuadMesh_cdl0h"]
 material = SubResource("StandardMaterial3D_mmccs")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y488x"]
+albedo_texture = ExtResource("7_byqky")
+uv1_scale = Vector3(0.175, 0.175, 0.175)
+uv1_triplanar = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_y5ya8"]
+material = SubResource("StandardMaterial3D_y488x")
+size = Vector2(21, 11.5)
+orientation = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0ekm8"]
+albedo_texture = ExtResource("2_mmccs")
+uv1_scale = Vector3(0.175, 0.175, 0.175)
+uv1_triplanar = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_byqky"]
+material = SubResource("StandardMaterial3D_0ekm8")
+size = Vector2(20, 21)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_mx5vc"]
+
 [node name="Node" type="Node" unique_id=210888356]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=592192699]
 environment = SubResource("Environment_mmccs")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2013838476]
-transform = Transform3D(-0.8660254, 8.065489e-10, -0.50000006, 9.3132246e-10, 1, 4.223366e-33, 0.50000006, -4.656613e-10, -0.8660254, 0, 37.5, 0)
+transform = Transform3D(-0.8660254, 8.065489e-10, -0.50000006, 9.3132246e-10, 1, 4.223366e-33, 0.50000006, -4.656613e-10, -0.8660254, 0, 40, 0)
 shadow_enabled = true
 
 [node name="PLAYER" parent="." unique_id=998584942 instance=ExtResource("1_mmccs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 3)
 
 [node name="PlayArea" type="Node3D" parent="." unique_id=1629709994]
 
-[node name="Glados_Entrance_Light" parent="PlayArea" unique_id=1243418491 instance=ExtResource("6_mmccs")]
-transform = Transform3D(-0.6, -7.9272795e-08, -1.3322677e-16, 9.059749e-08, -0.525, 1.2407802e-25, -1.3322677e-16, -1.7493527e-23, 0.6, -2.979238e-10, -0.3198933, -3.67342e-39)
-
-[node name="Glados_Entrance_Light2" parent="PlayArea" unique_id=415763240 instance=ExtResource("6_mmccs")]
-transform = Transform3D(0.6, 1.352527e-07, -1.3322677e-16, -1.5457454e-07, 0.525, 1.240771e-25, 1.3322677e-16, 2.9923564e-23, 0.6, 0, 3, 0)
-
-[node name="Floor" type="StaticBody3D" parent="PlayArea" unique_id=2103125757]
-transform = Transform3D(1, -6.661338e-16, 1.323489e-23, 6.661338e-16, 1, -1.7256332e-31, -2.646978e-23, 1.7256332e-31, 1, 0, -0.5, 0)
-
-[node name="Floor" type="MeshInstance3D" parent="PlayArea/Floor" unique_id=1731802010]
-transform = Transform3D(10.494, -4.5918e-41, 0, 3.5527137e-15, 1, 0, 0, -2.4651903e-32, 9.9, 0, 0, 0)
-material_override = SubResource("StandardMaterial3D_mx5vc")
-mesh = SubResource("PlaneMesh_byqky")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayArea/Floor" unique_id=417256266]
-transform = Transform3D(1, -4.5918e-41, 2.646978e-23, -4.5918e-41, 1, 0, 0, 0, 1, 0, 0, 0)
-shape = SubResource("WorldBoundaryShape3D_mx5vc")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PlayArea" unique_id=1748746548]
+transform = Transform3D(0.9, 0, 0, 0, 1.26, 0, 0, 0, 0.9, 0, 1.3, -5.1)
+mesh = SubResource("CylinderMesh_arjtg")
 
 [node name="DNAmodel" type="Node3D" parent="PlayArea" unique_id=1629460253]
-transform = Transform3D(0.00061728386, -1.0842022e-19, 2.5849394e-26, 1.0842022e-19, 0.0006172839, 0, 0, 0, 0.0006172839, 0, 0.5, 0)
+transform = Transform3D(0.00061728386, 0, 0, 0, 0.0006172839, 0, 0, 0, 0.0006172839, 0, 0, -5.1)
+
+[node name="Glados_Entrance_Light" parent="PlayArea/DNAmodel" unique_id=1243418491 instance=ExtResource("6_mmccs")]
+transform = Transform3D(-972.0002, -0.00012842193, -2.1582737e-13, 0.00014676795, -850.5, 2.0101201e-22, -2.1582738e-13, -2.8339508e-20, 972.0001, -4.826366e-07, -518.2272, -5.9509405e-36)
+
+[node name="Glados_Entrance_Light2" parent="PlayArea/DNAmodel" unique_id=415763240 instance=ExtResource("6_mmccs")]
+transform = Transform3D(972.0002, 0, 0, 0, 850.5, 0, 0, 0, 972.0001, 0, 4860.0005, 0)
 
 [node name="DNA_Material_0" type="MeshInstance3D" parent="PlayArea/DNAmodel" unique_id=471548119]
-transform = Transform3D(60.25, -1.0534444e-05, 4.604752e-13, 0, -2.633611e-06, -60.25, 1.0534444e-05, 60.25, -2.633611e-06, 1.5087421e-06, 1619.9995, 0)
+transform = Transform3D(60.250004, -1.0534445e-05, 4.6047525e-13, 0, -2.6336113e-06, -60.250004, 1.0534445e-05, 60.250004, -2.6336113e-06, 0, 2427.897, 0)
 mesh = SubResource("ArrayMesh_rootu")
 surface_material_override/0 = SubResource("StandardMaterial3D_escld")
 script = ExtResource("4_0ekm8")
@@ -161,14 +182,15 @@ script = ExtResource("4_0ekm8")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="PlayArea/DNAmodel/DNA_Material_0" unique_id=288687955]
 libraries/ = SubResource("AnimationLibrary_escld")
 
-[node name="RMonitor" type="Node3D" parent="PlayArea" unique_id=1064873715]
-transform = Transform3D(0.9999999, 9.3132235e-10, -2.2204454e-16, -9.3132235e-10, 0.9999999, 2.0679507e-25, 2.2204458e-16, 3.526483e-38, 1, -4.6566118e-10, -0.49999994, 0)
+[node name="RMonitor(placeholder)" type="Node3D" parent="PlayArea" unique_id=1064873715]
+transform = Transform3D(0.9999999, 9.3132235e-10, -2.2204454e-16, -9.3132246e-10, 0.9999999, 2.0679507e-25, 2.2204458e-16, 3.5264836e-38, 1, -4.6566118e-10, -0.49999994, -5.1)
+visible = false
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="PlayArea/RMonitor" unique_id=1989836773]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PlayArea/RMonitor(placeholder)" unique_id=1989836773]
 transform = Transform3D(1.0910254, -2.220446e-16, -0.425, -1.110223e-16, 1.3, 2.7755576e-17, 0.6299038, 4.93039e-32, 0.7361216, 1, 1.9999999, 0.5)
 mesh = SubResource("QuadMesh_cdl0h")
 
-[node name="Label3D" type="Label3D" parent="PlayArea/RMonitor" unique_id=509553272]
+[node name="Label3D" type="Label3D" parent="PlayArea/RMonitor(placeholder)" unique_id=509553272]
 transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, 1, 2.40322, 0.5)
 texture_filter = 0
 text = "(مؤقته)"
@@ -176,5 +198,26 @@ font = ExtResource("7_0ekm8")
 outline_size = 5
 text_direction = 2
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="PlayArea/RMonitor/Label3D" unique_id=798824568]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PlayArea/RMonitor(placeholder)/Label3D" unique_id=798824568]
 root_node = NodePath("../../../..")
+
+[node name="Things" type="StaticBody3D" parent="PlayArea" unique_id=2103125757]
+transform = Transform3D(1, -6.661338e-16, 1.323489e-23, 6.661338e-16, 1, -1.8488927e-31, -2.646978e-23, 1.7256332e-31, 1, 0, -0.5, 0)
+
+[node name="wall" type="MeshInstance3D" parent="PlayArea/Things" unique_id=518679179]
+transform = Transform3D(1, 6.661338e-16, -1.323489e-23, -6.661338e-16, 1, 1.8488929e-31, 2.646978e-23, -1.725633e-31, 1, 3.8302694e-15, 5.75, -5.9)
+mesh = SubResource("PlaneMesh_y5ya8")
+
+[node name="Floor" type="MeshInstance3D" parent="PlayArea/Things" unique_id=1731802010]
+transform = Transform3D(1, -3.385471e-16, 0, 3.385471e-16, 1, 2.4651903e-32, 0, -2.465188e-32, 1, -5.293956e-23, 0, 4)
+mesh = SubResource("PlaneMesh_byqky")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayArea/Things" unique_id=417256266]
+transform = Transform3D(1, 0, 2.646978e-23, 0, 1, 1.1754944e-38, 0, 0, 1, 0, 0, 0)
+shape = SubResource("WorldBoundaryShape3D_mx5vc")
+
+[node name="(NOT)Table" parent="." unique_id=372004298 instance=ExtResource("9_l820t")]
+transform = Transform3D(0.23062871, -0.5000225, 2.925982e-08, 0, -2.2627695e-08, -0.693, 0.860718, 0.13398063, -7.840146e-09, -1.2496233, 1, -4.741987)
+
+[node name="Monitor" parent="." unique_id=721423232 instance=ExtResource("9_y488x")]
+transform = Transform3D(0.5, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, 0.5, 1.14, 1.34, -4.95)

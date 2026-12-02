@@ -2,11 +2,14 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bnhracowanrfc"
+uid="uid://boo1x5oqy0cv"
 path.s3tc="res://.godot/imported/Glados_Entrance_Light_Light_GladosEntrance.png-a215dc14258eda50f26a89610ffc3e8f.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
+}
+generator_parameters={
+"md5": "7e9add4c892a74c9b14f40f74f71ddf7"
 }
 
 [deps]

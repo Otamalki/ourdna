@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cl58dq27mg7wj"
-path.s3tc="res://.godot/imported/button_button.png-260daffe433594cb5126068d9af24c83.s3tc.ctex"
+path.s3tc="res://.godot/imported/button_button.png-c61c701fb39c34317c1dc5b7d9cee49d.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -14,8 +14,8 @@ generator_parameters={
 
 [deps]
 
-source_file="res://Models/button_button.png"
-dest_files=["res://.godot/imported/button_button.png-260daffe433594cb5126068d9af24c83.s3tc.ctex"]
+source_file="res://Textures/button_button.png"
+dest_files=["res://.godot/imported/button_button.png-c61c701fb39c34317c1dc5b7d9cee49d.s3tc.ctex"]
 
 [params]
 
