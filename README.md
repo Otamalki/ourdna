@@ -4,5 +4,4 @@
 اسماء الطلاب الذين ساهموا في المشروع: احمد تركي، احمد اللهيبي، باسل المالكي، زياد القرشي.
 
 
-SOME TEXTURES AND MODELS RIPPED FROM "PORTAL" BY VALVE
-DNA MODEL BY "lucasPresoto" ON SKETCHFAB
+SOME TEXTURES AND MODELS RIPPED FROM "PORTAL" BY VALVE -- DNA MODEL BY "lucasPresoto" ON SKETCHFAB
